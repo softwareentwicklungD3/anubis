@@ -26,6 +26,7 @@ jobs:
 
       - name: Sync tags from upstream
         run: |
+          git remote remove upstream 2>/dev/null || true
           git remote add upstream https://github.com
           git fetch upstream --tags
           git push origin --tags
