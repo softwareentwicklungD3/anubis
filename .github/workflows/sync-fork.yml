@@ -25,8 +25,10 @@ jobs:
           fetch-depth: 0
 
       - name: Sync tags from upstream
+        env:
+          UPSTREAM_REPO: TecharoHQ/anubis
         run: |
           git remote remove upstream 2>/dev/null || true
-          git remote add upstream https://github.com
+          git remote add upstream "https://github.com{UPSTREAM_REPO}.git"
           git fetch upstream --tags
           git push origin --tags
