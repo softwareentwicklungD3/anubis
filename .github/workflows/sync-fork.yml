@@ -14,6 +14,15 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      - name: Check SYNC_TOKEN
+        env:
+          TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "Error: Secret SYNC_TOKEN is empty or not found!"
+            exit 1
+          fi
+
       - name: Sync fork with upstream
         run: gh repo sync ${{ github.repository }} -b main
         env:
@@ -22,6 +31,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          token: ${{ secrets.SYNC_TOKEN }}
           fetch-depth: 0
 
       - name: Sync tags from upstream
