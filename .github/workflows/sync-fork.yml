@@ -18,3 +18,14 @@ jobs:
         run: gh repo sync ${{ github.repository }} -b main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync tags from upstream
+        run: |
+          git remote add upstream https://github.com
+          git fetch upstream --tags
+          git push origin --tags
