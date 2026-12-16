@@ -28,5 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh repo clone TecharoHQ/anubis /tmp/upstream -- --bare
-          git -C /tmp/upstream push origin --tags
+          gh api repos/TecharoHQ/anubis/git/refs/tags --paginate --jq '.[] | "\(.object.sha) \(.ref)"' | while read sha ref; do
+            git update-ref "$ref" "$sha" 2>/dev/null || true
+          done
+          git push origin --tags
