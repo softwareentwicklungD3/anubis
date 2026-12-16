@@ -1,0 +1,23 @@
+name: Sync Fork
+
+on:
+  schedule:
+    # Läuft jeden Tag um 22:59 Uhr UTC (entspricht 23:59 Uhr MEZ / Winterzeit)
+    - cron: '59 22 * * *'
+  # Ermöglicht das manuelle Starten unter dem Tab "Actions" auf GitHub
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync upstream changes
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
+        with:
+          upstream_sync_repo: TecharoHQ/anubis
+          upstream_sync_branch: main
+          target_sync_branch: main
+          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
